@@ -165,6 +165,7 @@ describe("packaged CLI smoke test", () => {
 
           const tools = await client.listTools();
           expect(tools.tools.map((tool) => tool.name).sort()).toEqual([
+            "eos_capture",
             "eos_get_facts",
             "eos_get_running_config",
             "eos_get_server_info",

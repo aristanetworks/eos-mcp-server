@@ -28,8 +28,23 @@ export async function loadServerConfig(options: CliOptions): Promise<ResolvedSer
     fileConfig = parseConfigSchema(() => serverConfigFileSchema.parse(raw), "config_schema_invalid");
   }
 
+  const resolvedCapture =
+    fileConfig.capture === undefined
+      ? undefined
+      : {
+          ...fileConfig.capture,
+          ...(fileConfig.capture.allowedOutDirs !== undefined
+            ? {
+                allowedOutDirs: fileConfig.capture.allowedOutDirs.map(
+                  (entry) => resolveMaybePath(entry, resolvedConfigPath) ?? entry
+                )
+              }
+            : {})
+        };
+
   const merged = {
     configPath: resolvedConfigPath,
+    capture: resolvedCapture,
     diagnostics: fileConfig.diagnostics,
     inventoryPath: resolveMaybePath(fileConfig.inventory, resolvedConfigPath),
     actor: fileConfig.actor,

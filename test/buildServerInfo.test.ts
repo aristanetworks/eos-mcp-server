@@ -62,4 +62,16 @@ describe("buildServerInfo", () => {
       traceroute_overall_operation_timeout_ms: 120_000
     });
   });
+
+  it("reports capture limits under limits.capture", () => {
+    const info = buildServerInfo({ instanceId: "instance-1", startedAt: "2026-04-23T00:00:00.000Z", config: buildConfig() });
+
+    expect(info.limits.capture).toEqual({
+      fan_out: 32,
+      max_targets: 5000,
+      max_commands_per_request: 20,
+      overall_operation_timeout_ms: 300_000,
+      allowed_out_dirs_configured: false
+    });
+  });
 });
