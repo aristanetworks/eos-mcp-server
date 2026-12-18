@@ -4,6 +4,7 @@ import path from "node:path";
 import { vi, type Mock } from "vitest";
 import type { ResolvedServerConfig } from "../src/config/schema.js";
 import { PRIVILEGED_SHOW_COMMANDS } from "../src/show/privilegedShow.js";
+import { captureConfigSchema } from "../src/config/capture.js";
 import { diagnosticsConfigSchema } from "../src/config/diagnostics.js";
 import type { EosDeviceReader } from "../src/connection/eosDeviceReader.js";
 import type { DiagnosticDeviceRunner, DiagnosticObservation, PreparedDiagnostic } from "../src/diagnostics/types.js";
@@ -48,6 +49,7 @@ export function buildConfig(overrides: Partial<ResolvedServerConfig> = {}): Reso
     actor: undefined,
     logFile: undefined,
     caFile: undefined,
+    capture: captureConfigSchema.parse({}),
     diagnostics: diagnosticsConfigSchema.parse({}),
     readTimeoutMs: 10_000,
     overallOperationTimeoutMs: undefined,

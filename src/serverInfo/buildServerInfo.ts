@@ -36,6 +36,13 @@ export function buildServerInfo(context: ServerRuntimeContext, diagnosticCapacit
       max_show_commands_per_request: context.config.maxShowCommandsPerRequest,
       max_logging_messages_per_request: context.config.maxLoggingMessagesPerRequest,
       max_response_size_bytes: context.config.maxResponseSizeBytes,
+      capture: {
+        fan_out: context.config.capture.fanOut,
+        max_targets: context.config.capture.maxTargets,
+        max_commands_per_request: context.config.capture.maxCommandsPerRequest,
+        overall_operation_timeout_ms: context.config.capture.overallOperationTimeoutMs,
+        allowed_out_dirs_configured: (context.config.capture.allowedOutDirs?.length ?? 0) > 0
+      },
       diagnostics: {
         default_ping_count: context.config.diagnostics.defaultPingCount,
         max_ping_count: context.config.diagnostics.maxPingCount,

@@ -41,6 +41,13 @@ export interface ServerInfo {
     max_show_commands_per_request: number;
     max_logging_messages_per_request: number;
     max_response_size_bytes: number;
+    capture: {
+      fan_out: number;
+      max_targets: number;
+      max_commands_per_request: number;
+      overall_operation_timeout_ms: number;
+      allowed_out_dirs_configured: boolean;
+    };
     diagnostics: {
       default_ping_count: number;
       max_ping_count: number;

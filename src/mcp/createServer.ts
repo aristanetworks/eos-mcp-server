@@ -16,6 +16,7 @@ import { buildPingToolResult, pingInputSchema } from "./tools/ping.js";
 import { buildTracerouteToolResult, tracerouteInputSchema } from "./tools/traceroute.js";
 import type { InventoryModel } from "../inventory/types.js";
 import type { ServerRuntimeContext } from "../serverInfo/types.js";
+import { buildCaptureToolResult, captureInputSchema } from "./tools/capture.js";
 import { buildGetFactsToolResult, getFactsInputSchema } from "./tools/getFacts.js";
 import { buildGetRunningConfigToolResult, getRunningConfigInputSchema } from "./tools/getRunningConfig.js";
 import { buildGetServerInfoToolResult, getServerInfoInputSchema } from "./tools/getServerInfo.js";
@@ -97,6 +98,14 @@ function buildToolDefinitions(deps: McpRuntimeDependencies) {
       inputSchema: showLoggingInputSchema,
       annotations: closedWorldReadOnly,
       handler: async (args: z.infer<typeof showLoggingInputSchema>, extra: { signal: AbortSignal }) => buildShowLoggingToolResult(deps.inventoryModel, deps.config, args, deps.deviceReader, extra.signal)
+    },
+    {
+      name: "eos_capture",
+      description: "Bulk read-only capture of EOS show commands across inventory devices and groups into timestamped JSON files under out_dir/<label>/<timestamp>/ plus a manifest.json. Supports allowlisted kinds (lldp, interface_status, optics, phy, config) and/or validated read-only show commands. Returns only snapshot paths, counts, and per-device errors without inline command output, and preserves partial results on timeout.",
+      inputSchema: captureInputSchema,
+      annotations: closedWorldReadOnly,
+      handler: async (args: z.infer<typeof captureInputSchema>, extra: { signal: AbortSignal }) =>
+        buildCaptureToolResult(deps.inventoryModel, deps.config, args, deps.deviceReader, extra.signal)
     },
     {
       name: "eos_get_facts",

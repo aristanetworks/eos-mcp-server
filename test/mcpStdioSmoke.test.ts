@@ -46,6 +46,7 @@ describe("stdio MCP smoke test", () => {
         const toolNames = tools.tools.map((tool) => tool.name).sort();
 
         expect(toolNames).toEqual([
+          "eos_capture",
           "eos_get_facts",
           "eos_get_running_config",
           "eos_get_server_info",
@@ -83,6 +84,18 @@ describe("stdio MCP smoke test", () => {
             `${name} inputSchema.properties must include at least "target"`
           ).toContain("target");
         }
+
+        const captureTool = tools.tools.find((entry) => entry.name === "eos_capture");
+        expect(captureTool, "eos_capture should be advertised").toBeDefined();
+        const captureProperties = (captureTool?.inputSchema as { properties?: Record<string, unknown> } | undefined)?.properties;
+        expect(Object.keys(captureProperties ?? {}).sort()).toEqual([
+          "commands",
+          "devices",
+          "groups",
+          "kinds",
+          "label",
+          "out_dir"
+        ]);
 
         // Clients such as Claude Code and Codex only run independent calls
         // concurrently when the tool advertises readOnlyHint (ADR 0008).
